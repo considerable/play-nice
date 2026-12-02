@@ -47,8 +47,6 @@ The repository is publicly readable and maintained solely by the `considerable` 
 
 The site and DNS use [Agentic Infrastructure as Code](https://github.com/considerable/play-nice/blob/main/infra/OPERATIONS.md): desired state is committed, agents produce a drift plan, the owner approves mutations, and reconciliation must finish with no drift.
 
-- [Read the canonical rules](https://github.com/considerable/play-nice/blob/main/docs/stefanie-costi-rules.md)
-- [Browse source-specific rules files](https://github.com/considerable/play-nice/tree/main/docs)
 - [CCOHS rules](https://play-nice.org/ccohs-rules.md)
 - [Acas rules](https://play-nice.org/acas-rules.md)
 - [Workplace Bullying Institute rules](https://play-nice.org/workplace-bullying-institute-rules.md)
