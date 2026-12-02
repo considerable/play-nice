@@ -4,16 +4,48 @@ title: Play Nice
 
 # Play Nice
 
-Play Nice is a public, owner-maintained registry of workplace patterns and suggested remedies.
+Play Nice helps people track workplace commitments, spot delivery risks, and follow up with the facts. It borrows a workflow from security monitoring: collect events, match them against published rules, and show the evidence behind each alert.
 
-## Canonical registry
+## Public source of truth
 
-The source of truth is [`docs/stefanie-costi-rules.md`](https://github.com/considerable/play-nice/blob/main/docs/stefanie-costi-rules.md) in the public [`considerable/play-nice`](https://github.com/considerable/play-nice) repository. [Download the current Markdown registry](https://play-nice.org/stefanie-costi-rules.md), or use a commit-specific GitHub permalink when an immutable citation is required.
+The read-only public source of truth is [`considerable/play-nice`](https://github.com/considerable/play-nice). The canonical registry is [`docs/stefanie-costi-rules.md`](https://github.com/considerable/play-nice/blob/main/docs/stefanie-costi-rules.md).
 
-The website is a convenient presentation layer. If it differs from the repository, the canonical Markdown file in GitHub controls.
+[Download the current Markdown registry](https://play-nice.org/stefanie-costi-rules.md) or use a commit-specific GitHub permalink when an immutable citation is required.
+
+```mermaid
+flowchart LR
+    Owner["considerable<br/>sole publisher"] -->|"Edit and publish"| GitHub["Public GitHub repository<br/>source of truth"]
+    GitHub -->|"Publish docs/"| Pages["play-nice.org<br/>human and agent access"]
+    GitHub -->|"Fetch validated rules"| App["Play Nice app<br/>customer cloud"]
+    App --> Records["Private events<br/>and alerts"]
+    App --> Evidence["Private evidence<br/>and attachments"]
+```
+
+The public repository contains rules, remedies, source references, and fictional test cases. Customer records, evidence, alerts, and identities remain in the customer deployment.
+
+## From source to alert
+
+```mermaid
+sequenceDiagram
+    actor Owner as Sole publisher
+    participant Repo as Public GitHub registry
+    participant App as Customer-hosted app
+    actor User
+    Owner->>Repo: Edit canonical Markdown
+    Repo-->>Owner: Validate rules, links, and fixtures
+    Owner->>Repo: Publish to main
+    App->>Repo: Fetch a validated version
+    App->>App: Match rules against private events
+    App-->>User: Show alert, evidence, and draft response
+```
+
+Each match is a prompt for human review, not proof of misconduct. Suggested responses remain under user control.
 
 ## Governance
 
-The repository is publicly readable and maintained solely by the `considerable` account. It does not accept public contributions or comments.
+The repository is publicly readable and maintained solely by the `considerable` account. It does not accept public contributions or comments. The registry is a research prototype and not legal advice.
 
-The registry is a research prototype and not legal advice.
+- [Read the canonical rules](https://github.com/considerable/play-nice/blob/main/docs/stefanie-costi-rules.md)
+- [Download the Markdown registry](https://play-nice.org/stefanie-costi-rules.md)
+- [View the application directory](https://github.com/considerable/play-nice/tree/main/app)
+- [Review the changelog](https://github.com/considerable/play-nice/blob/main/CHANGELOG.md)
