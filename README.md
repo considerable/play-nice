@@ -4,7 +4,7 @@ Play Nice helps people track workplace commitments, spot delivery risks, and fol
 
 ## Public source of truth
 
-The read-only public source of truth is [`considerable/play-nice`](https://github.com/considerable/play-nice). The canonical registry is the single Markdown file [`registry/stefanie-costi-rules.md`](https://github.com/considerable/play-nice/blob/main/registry/stefanie-costi-rules.md). Humans and agents should read rules from that file and use permalinks containing a commit SHA when an immutable citation is required.
+The read-only public source of truth is [`considerable/play-nice`](https://github.com/considerable/play-nice). The canonical registry is the single Markdown file [`registry/stefanie-costi-rules.md`](https://github.com/considerable/play-nice/blob/main/registry/stefanie-costi-rules.md). Its stable download URL is [`https://play-nice.org/registry/stefanie-costi-rules.md`](https://play-nice.org/registry/stefanie-costi-rules.md). Humans and agents should use the HTTPS URL for the current file and a GitHub permalink containing a commit SHA when an immutable citation is required.
 
 The repository is publicly readable but owner-maintained. Only the `considerable` account may author, approve, or publish changes. Issues, discussions, the wiki, projects, and other public contribution channels are not part of the design. This repository does not accept pull requests or public comments; feedback must use a separately designated private channel if one is published in the future.
 
