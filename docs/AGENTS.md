@@ -1,7 +1,7 @@
 # Play Nice Registry
 
 ## Scope
-- This directory owns the shared pattern and response registry. The public source of truth is [`considerable/play-nice`](https://github.com/considerable/play-nice), and [`stefanie-costi-rules.md`](https://github.com/considerable/play-nice/blob/main/registry/stefanie-costi-rules.md) is the single canonical rules file for human and agent readers.
+- This directory owns the shared pattern and response registry and is published as the root of `play-nice.org` by GitHub Pages. The public source of truth is [`considerable/play-nice`](https://github.com/considerable/play-nice), and [`stefanie-costi-rules.md`](https://github.com/considerable/play-nice/blob/main/docs/stefanie-costi-rules.md) is the single canonical rules file for human and agent readers.
 - Store patterns, suggested responses, source references, and fictional test cases. Keep the release API independent of customer events, attachments, alerts, and user identities.
 
 ## Canonical authoring format

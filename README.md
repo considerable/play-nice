@@ -4,7 +4,7 @@ Play Nice helps people track workplace commitments, spot delivery risks, and fol
 
 ## Public source of truth
 
-The read-only public source of truth is [`considerable/play-nice`](https://github.com/considerable/play-nice). The canonical registry is the single Markdown file [`registry/stefanie-costi-rules.md`](https://github.com/considerable/play-nice/blob/main/registry/stefanie-costi-rules.md). Its stable download URL is [`https://play-nice.org/registry/stefanie-costi-rules.md`](https://play-nice.org/registry/stefanie-costi-rules.md). Humans and agents should use the HTTPS URL for the current file and a GitHub permalink containing a commit SHA when an immutable citation is required.
+The read-only public source of truth is [`considerable/play-nice`](https://github.com/considerable/play-nice). The canonical registry is the single Markdown file [`docs/stefanie-costi-rules.md`](https://github.com/considerable/play-nice/blob/main/docs/stefanie-costi-rules.md). Its stable download URL is [`https://play-nice.org/stefanie-costi-rules.md`](https://play-nice.org/stefanie-costi-rules.md). Humans and agents should use the HTTPS URL for the current file and a GitHub permalink containing a commit SHA when an immutable citation is required.
 
 The repository is publicly readable but owner-maintained. Only the `considerable` account may author, approve, or publish changes. Issues, discussions, the wiki, projects, and other public contribution channels are not part of the design. This repository does not accept pull requests or public comments; feedback must use a separately designated private channel if one is published in the future.
 
@@ -16,8 +16,8 @@ Suppose you request IAM approval on Tuesday for a Friday release. On Thursday, t
 
 | Directory | Application | Where it runs | What it owns |
 |---|---|---|---|
-| [website/](website/) | Play Nice | The user's or employer's cloud account | Commitments, timelines, attachments, alerts, and follow-up drafts |
-| [registry/](registry/) | Play Nice Registry | Public GitHub repository | Canonical patterns, suggested responses, source references, and test cases |
+| [app/](app/) | Play Nice | The user's or employer's cloud account | Commitments, timelines, attachments, alerts, and follow-up drafts |
+| [docs/](docs/) | Play Nice Registry and Pages source | Public GitHub repository and `play-nice.org` | Canonical patterns, suggested responses, source references, test cases, and landing page |
 
 ```mermaid
 flowchart LR
@@ -63,4 +63,4 @@ Each alert records the rule ID and release version. A check runs after new event
 
 The owner publishes **Approval pending near deadline** in the canonical Markdown registry. The organizer reads a validated version tied to a Git commit. A fictional timeline with an outstanding approval triggers an alert with a linked event and a reviewable follow-up draft. A timeline with an approval received before the cutoff produces no alert.
 
-This README describes the design and first milestone. See [Organizer development guidance](website/AGENTS.md) and [Registry development guidance](registry/AGENTS.md) for component-specific instructions.
+This README describes the design and first milestone. See [Application development guidance](app/AGENTS.md) and [Registry and Pages guidance](docs/AGENTS.md) for component-specific instructions.

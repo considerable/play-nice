@@ -2,7 +2,7 @@
 
 ## Scope
 - This directory owns the browser app deployed in each customer's cloud account. Build the user workflow for commitments, dated events, attachments, alerts, and suggested responses.
-- Treat the public [`considerable/play-nice`](https://github.com/considerable/play-nice) registry as an external read-only dependency. Its canonical rules are in [`registry/stefanie-costi-rules.md`](https://github.com/considerable/play-nice/blob/main/registry/stefanie-costi-rules.md). Work records, extracted text, alerts, and user identities stay in the customer deployment. Fetch a validated commit or generated release server-side and keep the last verified version available if GitHub or the registry website is unreachable.
+- Treat the public [`considerable/play-nice`](https://github.com/considerable/play-nice) registry as an external read-only dependency. Its canonical rules are in [`docs/stefanie-costi-rules.md`](https://github.com/considerable/play-nice/blob/main/docs/stefanie-costi-rules.md). Work records, extracted text, alerts, and user identities stay in the customer deployment. Fetch a validated commit or generated release server-side and keep the last verified version available if GitHub or the registry website is unreachable.
 
 ## Architecture
 - Start with Python, FastAPI, Jinja2, and HTMX. Serve frontend assets from the app origin and use accessible forms and tables. Keep JavaScript small and focused on needs such as upload progress.

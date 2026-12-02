@@ -8,7 +8,7 @@ Play Nice is a public, owner-maintained registry of workplace patterns and sugge
 
 ## Canonical registry
 
-The source of truth is [`registry/stefanie-costi-rules.md`](https://github.com/considerable/play-nice/blob/main/registry/stefanie-costi-rules.md) in the public [`considerable/play-nice`](https://github.com/considerable/play-nice) repository. [Download the current Markdown registry](https://play-nice.org/registry/stefanie-costi-rules.md), or use a commit-specific GitHub permalink when an immutable citation is required.
+The source of truth is [`docs/stefanie-costi-rules.md`](https://github.com/considerable/play-nice/blob/main/docs/stefanie-costi-rules.md) in the public [`considerable/play-nice`](https://github.com/considerable/play-nice) repository. [Download the current Markdown registry](https://play-nice.org/stefanie-costi-rules.md), or use a commit-specific GitHub permalink when an immutable citation is required.
 
 The website is a convenient presentation layer. If it differs from the repository, the canonical Markdown file in GitHub controls.
 
