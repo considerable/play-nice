@@ -6,11 +6,11 @@ Play Nice uses **Agentic Infrastructure as Code**: infrastructure intent is decl
 
 | Concern | Authority |
 | --- | --- |
-| Desired infrastructure | [`infra/state.json`](infra/state.json) |
-| Reconciliation behavior | [`infra/reconcile.py`](infra/reconcile.py) |
-| Agent safety and workflow | [`AGENTS.md`](AGENTS.md) |
-| Registry content | [`docs/stefanie-costi-rules.md`](docs/stefanie-costi-rules.md) |
-| Historical changes | [`CHANGELOG.md`](CHANGELOG.md) |
+| Desired infrastructure | [`state.json`](state.json) |
+| Reconciliation behavior | [`reconcile.py`](reconcile.py) |
+| Agent safety and workflow | [`../AGENTS.md`](../AGENTS.md) |
+| Registry content | [`../docs/stefanie-costi-rules.md`](../docs/stefanie-costi-rules.md) |
+| Historical changes | [`../CHANGELOG.md`](../CHANGELOG.md) |
 | Live state | GitHub and AWS, reconciled from the declaration |
 
 ## Managed resources
@@ -21,7 +21,7 @@ The declaration manages only:
 - GitHub Pages source, custom domain, and HTTPS enforcement;
 - the `A` and `AAAA` record sets for `play-nice.org` and the `CNAME` record for `www.play-nice.org` in one Route 53 hosted zone.
 
-NS, SOA, and any record not identified by name and type in `infra/state.json` are outside the reconciler's authority and must be preserved.
+NS, SOA, and any record not identified by name and type in `state.json` are outside the reconciler's authority and must be preserved.
 
 ## Prerequisites
 
@@ -57,7 +57,7 @@ Apply validates the GitHub login and AWS account, refuses AWS root credentials, 
 ## Change workflow
 
 1. Edit `infra/state.json`; do not start by changing a provider console.
-2. Update `OPERATIONS.md`, `AGENTS.md`, or the reconciler if the contract changes.
+2. Update `infra/OPERATIONS.md`, `AGENTS.md`, or the reconciler if the contract changes.
 3. Run the local validation and read-only plan.
 4. Review the Git diff and drift plan.
 5. Obtain explicit owner authorization for live changes.

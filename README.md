@@ -45,7 +45,7 @@ flowchart LR
     Apply --> Verify["Post-apply plan<br/>must show no drift"]
 ```
 
-[`OPERATIONS.md`](OPERATIONS.md) defines the human runbook, the root [`AGENTS.md`](AGENTS.md) defines agent safety and authorization rules, and [`CHANGELOG.md`](CHANGELOG.md) records completed changes. Apply refuses AWS root credentials and preserves resources outside the declaration's explicitly managed keys.
+[`infra/OPERATIONS.md`](infra/OPERATIONS.md) defines the human runbook, the root [`AGENTS.md`](AGENTS.md) defines agent safety and authorization rules, and [`CHANGELOG.md`](CHANGELOG.md) records completed changes. Apply refuses AWS root credentials and preserves resources outside the declaration's explicitly managed keys.
 
 ## From article to alert
 

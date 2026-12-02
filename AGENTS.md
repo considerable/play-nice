@@ -8,7 +8,7 @@
 ## Agentic infrastructure as code
 
 - `infra/state.json` is the canonical desired state for the GitHub repository, GitHub Pages, and the managed Route 53 records. Do not infer desired infrastructure from chat history or live state.
-- `OPERATIONS.md` is the human runbook. `infra/reconcile.py` is the only repository-provided mutation path. `CHANGELOG.md` records completed changes but is not desired state.
+- `infra/OPERATIONS.md` is the human runbook. `infra/reconcile.py` is the only repository-provided mutation path. `CHANGELOG.md` records completed changes but is not desired state.
 - Before proposing or applying infrastructure work, run `python3 infra/reconcile.py plan`. Report every drift item and preserve resources outside the managed keys in `infra/state.json`.
 - An infrastructure change requires this sequence: edit desired state, review the diff, run the plan, obtain explicit authorization for live mutation, run `python3 infra/reconcile.py apply --yes`, re-run the plan, and record a changelog entry.
 - Never apply with AWS root credentials. Use a least-privilege role limited to the declared hosted zone and read-only identity checks. Keep credentials, tokens, account secrets, transient plans, and command output containing secrets out of Git.

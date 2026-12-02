@@ -9,6 +9,7 @@ All notable changes to the public Play Nice registry are recorded here.
 - Added `infra/state.json` as the machine-readable authority for managed GitHub, Pages, HTTPS, and Route 53 state.
 - Added an idempotent plan/apply reconciler with account checks, root-credential refusal, scoped DNS updates, and post-apply drift verification.
 - Added repository-wide agent policy, an operations runbook, and unit tests for declaration validation and DNS normalization.
+- Colocated the infrastructure runbook at `infra/OPERATIONS.md` with the desired state, reconciler, and tests.
 
 ### Public registry origin
 
