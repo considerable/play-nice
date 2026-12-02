@@ -45,7 +45,10 @@ Each match is a prompt for human review, not proof of misconduct. Suggested resp
 
 The repository is publicly readable and maintained solely by the `considerable` account. It does not accept public contributions or comments. The registry is a research prototype and not legal advice.
 
+The site and DNS use [Agentic Infrastructure as Code](https://github.com/considerable/play-nice/blob/main/OPERATIONS.md): desired state is committed, agents produce a drift plan, the owner approves mutations, and reconciliation must finish with no drift.
+
 - [Read the canonical rules](https://github.com/considerable/play-nice/blob/main/docs/stefanie-costi-rules.md)
 - [Download the Markdown registry](https://play-nice.org/stefanie-costi-rules.md)
 - [View the application directory](https://github.com/considerable/play-nice/tree/main/app)
 - [Review the changelog](https://github.com/considerable/play-nice/blob/main/CHANGELOG.md)
+- [Read the infrastructure runbook](https://github.com/considerable/play-nice/blob/main/OPERATIONS.md)

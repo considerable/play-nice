@@ -18,6 +18,7 @@ Suppose you request IAM approval on Tuesday for a Friday release. On Thursday, t
 |---|---|---|---|
 | [app/](app/) | Play Nice | The user's or employer's cloud account | Commitments, timelines, attachments, alerts, and follow-up drafts |
 | [docs/](docs/) | Play Nice Registry and Pages source | Public GitHub repository and `play-nice.org` | Canonical patterns, suggested responses, source references, test cases, and landing page |
+| [infra/](infra/) | Agentic IaC | GitHub and AWS control planes | Declared GitHub, Pages, HTTPS, and Route 53 desired state |
 
 ```mermaid
 flowchart LR
@@ -29,6 +30,22 @@ flowchart LR
 ```
 
 The organizer evaluates patterns in the customer account. Work records, extracted text, alerts, and user identities stay there. The work browser needs access to the organizer's hostname. The organizer server fetches updates from the registry and can continue using its last verified release while the registry is unreachable.
+
+## Agentic Infrastructure as Code
+
+Infrastructure is managed from committed intent rather than chat history or provider consoles. [`infra/state.json`](infra/state.json) declares the supported GitHub and Route 53 state, and [`infra/reconcile.py`](infra/reconcile.py) compares that declaration with live providers before any mutation.
+
+```mermaid
+flowchart LR
+    State["infra/state.json<br/>desired state"] --> Plan["Agent runs<br/>read-only plan"]
+    Live["GitHub and AWS<br/>live state"] --> Plan
+    Plan --> Review["Owner reviews<br/>Git diff and drift"]
+    Review -->|"Explicit approval"| Apply["Scoped idempotent apply"]
+    Apply --> Live
+    Apply --> Verify["Post-apply plan<br/>must show no drift"]
+```
+
+[`OPERATIONS.md`](OPERATIONS.md) defines the human runbook, the root [`AGENTS.md`](AGENTS.md) defines agent safety and authorization rules, and [`CHANGELOG.md`](CHANGELOG.md) records completed changes. Apply refuses AWS root credentials and preserves resources outside the declaration's explicitly managed keys.
 
 ## From article to alert
 
@@ -58,6 +75,7 @@ Each alert records the rule ID and release version. A check runs after new event
 - **Registry.** GitHub hosts the public, canonical Markdown registry. Validation checks stable IDs, required fields, source links, fixtures, and schema compatibility. The `considerable` account is the sole publisher; no database or editor UI is authoritative.
 - **Website.** GitHub Pages may render this repository at `play-nice.org`. Pages is a presentation and distribution layer, not a second content store.
 - **Machine-readable releases.** A build may compile versioned JSON from a specific Git commit. Consumers must record the source commit and validate the schema before activation. A compiled artifact must be reproducible from the canonical Markdown and must never supersede it.
+- **Infrastructure.** The committed desired-state declaration is authoritative. Agents plan drift, obtain explicit approval, reconcile through provider CLIs, and verify convergence. Provider consoles and conversational instructions are not durable state.
 
 ## First milestone
 

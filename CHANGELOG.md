@@ -4,6 +4,12 @@ All notable changes to the public Play Nice registry are recorded here.
 
 ## 2026-12-02
 
+### Agentic Infrastructure as Code
+
+- Added `infra/state.json` as the machine-readable authority for managed GitHub, Pages, HTTPS, and Route 53 state.
+- Added an idempotent plan/apply reconciler with account checks, root-credential refusal, scoped DNS updates, and post-apply drift verification.
+- Added repository-wide agent policy, an operations runbook, and unit tests for declaration validation and DNS normalization.
+
 ### Public registry origin
 
 - Established [`considerable/play-nice`](https://github.com/considerable/play-nice) as the public, owner-maintained source repository.
