@@ -1,0 +1,66 @@
+# Play Nice
+
+Play Nice helps people track workplace commitments, spot delivery risks, and follow up with the facts. It borrows a workflow from security monitoring: collect events, match them against published rules, and show the evidence behind each alert.
+
+## Public source of truth
+
+The read-only public source of truth is [`considerable/play-nice`](https://github.com/considerable/play-nice). The canonical registry is the single Markdown file [`registry/stefanie-costi-rules.md`](https://github.com/considerable/play-nice/blob/main/registry/stefanie-costi-rules.md). Humans and agents should read rules from that file and use permalinks containing a commit SHA when an immutable citation is required.
+
+The repository is publicly readable but owner-maintained. Only the `considerable` account may author, approve, or publish changes. Issues, discussions, the wiki, projects, and other public contribution channels are not part of the design. This repository does not accept pull requests or public comments; feedback must use a separately designated private channel if one is published in the future.
+
+[`play-nice.org`](https://play-nice.org) is the public web address for the project and may be served from this repository with GitHub Pages. The GitHub repository and canonical Markdown remain authoritative if the website is unavailable or presents a rendered copy.
+
+Suppose you request IAM approval on Tuesday for a Friday release. On Thursday, the approval is still pending. Play Nice can flag the approaching cutoff, show the original request, and draft a follow-up asking when the decision will be made and what may need to move. You review the draft before sending it.
+
+## Two applications
+
+| Directory | Application | Where it runs | What it owns |
+|---|---|---|---|
+| [website/](website/) | Play Nice | The user's or employer's cloud account | Commitments, timelines, attachments, alerts, and follow-up drafts |
+| [registry/](registry/) | Play Nice Registry | Public GitHub repository | Canonical patterns, suggested responses, source references, and test cases |
+
+```mermaid
+flowchart LR
+    User["User browser"] --> Organizer["Play Nice · customer cloud"]
+    Organizer --> Records["DuckDB · events and alerts"]
+    Organizer --> Attachments["Private object storage · original files"]
+    Organizer -->|"Read or fetch validated rules"| Registry["considerable/play-nice · public GitHub"]
+    Owner["considerable · sole publisher"] -->|"Edit, validate, and publish"| Registry
+```
+
+The organizer evaluates patterns in the customer account. Work records, extracted text, alerts, and user identities stay there. The work browser needs access to the organizer's hostname. The organizer server fetches updates from the registry and can continue using its last verified release while the registry is unreachable.
+
+## From article to alert
+
+An article provides the source for a pattern and its suggested response. The owner defines the observable pattern, remedy, sources, and fictional examples in the canonical Markdown registry. Git commits provide the change and audit history. Publication validates that human- and agent-readable source and may compile it into machine-readable release artifacts; generated files are never edited as an independent source of truth.
+
+```mermaid
+sequenceDiagram
+    participant E as Sole owner
+    participant R as Public GitHub registry
+    participant O as Organizer
+    participant U as User
+    E->>R: Edit canonical Markdown
+    R-->>E: Validate rules, sources, and test cases
+    E->>R: Commit and publish to main
+    R->>R: Optionally compile a versioned release
+    O->>R: Check for the latest compatible release
+    R-->>O: Return manifest and signed bundle
+    O->>O: Verify bundle and evaluate customer events
+    O-->>U: Show alert, evidence, and follow-up draft
+```
+
+Each alert records the rule ID and release version. A check runs after new events arrive and on a schedule, so a deadline can trigger an alert even when no new event arrives.
+
+## Planned implementation
+
+- **Organizer.** FastAPI, Jinja2, and HTMX in a container on an AWS VM. One process owns writes to DuckDB on an encrypted persistent volume. Private S3 stores original PDFs, PowerPoint files, and EML messages. The app authenticates users and checks access to records and attachments on the server.
+- **Registry.** GitHub hosts the public, canonical Markdown registry. Validation checks stable IDs, required fields, source links, fixtures, and schema compatibility. The `considerable` account is the sole publisher; no database or editor UI is authoritative.
+- **Website.** GitHub Pages may render this repository at `play-nice.org`. Pages is a presentation and distribution layer, not a second content store.
+- **Machine-readable releases.** A build may compile versioned JSON from a specific Git commit. Consumers must record the source commit and validate the schema before activation. A compiled artifact must be reproducible from the canonical Markdown and must never supersede it.
+
+## First milestone
+
+The owner publishes **Approval pending near deadline** in the canonical Markdown registry. The organizer reads a validated version tied to a Git commit. A fictional timeline with an outstanding approval triggers an alert with a linked event and a reviewable follow-up draft. A timeline with an approval received before the cutoff produces no alert.
+
+This README describes the design and first milestone. See [Organizer development guidance](website/AGENTS.md) and [Registry development guidance](registry/AGENTS.md) for component-specific instructions.
