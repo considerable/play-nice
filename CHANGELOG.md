@@ -4,6 +4,12 @@ All notable changes to the public Play Nice registry are recorded here.
 
 ## 2026-12-02
 
+### Source-specific rules research
+
+- Added separate `*-rules.md` research files for CCOHS, Acas, the Workplace Bullying Institute, *Difficult Conversations*, *Crucial Conversations*, and *The Bully at Work*.
+- Kept overlapping candidates in each source file with source-qualified IDs and explicit scope, jurisdiction, and attribution limits.
+- Updated registry guidance, the README, and the Pages landing page to describe the source-per-file model.
+
 ### Agentic Infrastructure as Code
 
 - Added `infra/state.json` as the machine-readable authority for managed GitHub, Pages, HTTPS, and Route 53 state.

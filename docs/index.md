@@ -8,9 +8,9 @@ Play Nice helps people track workplace commitments, spot delivery risks, and fol
 
 ## Public source of truth
 
-The read-only public source of truth is [`considerable/play-nice`](https://github.com/considerable/play-nice). The canonical registry is [`docs/stefanie-costi-rules.md`](https://github.com/considerable/play-nice/blob/main/docs/stefanie-costi-rules.md).
+The public source of truth is [`considerable/play-nice`](https://github.com/considerable/play-nice). Candidate rules are organized into one Markdown file per source under [`docs/`](https://github.com/considerable/play-nice/tree/main/docs); overlapping candidates are retained.
 
-[Download the current Markdown registry](https://play-nice.org/stefanie-costi-rules.md) or use a commit-specific GitHub permalink when an immutable citation is required.
+[Download the Stefanie Costi review](https://play-nice.org/stefanie-costi-rules.md) or use a commit-specific GitHub permalink when an immutable citation is required.
 
 ```mermaid
 flowchart LR
@@ -48,6 +48,13 @@ The repository is publicly readable and maintained solely by the `considerable` 
 The site and DNS use [Agentic Infrastructure as Code](https://github.com/considerable/play-nice/blob/main/infra/OPERATIONS.md): desired state is committed, agents produce a drift plan, the owner approves mutations, and reconciliation must finish with no drift.
 
 - [Read the canonical rules](https://github.com/considerable/play-nice/blob/main/docs/stefanie-costi-rules.md)
+- [Browse source-specific rules files](https://github.com/considerable/play-nice/tree/main/docs)
+- [CCOHS rules](https://play-nice.org/ccohs-rules.md)
+- [Acas rules](https://play-nice.org/acas-rules.md)
+- [Workplace Bullying Institute rules](https://play-nice.org/workplace-bullying-institute-rules.md)
+- [The Bully at Work rules](https://play-nice.org/the-bully-at-work-rules.md)
+- [Difficult Conversations rules](https://play-nice.org/difficult-conversations-rules.md)
+- [Crucial Conversations rules](https://play-nice.org/crucial-conversations-rules.md)
 - [Download the Markdown registry](https://play-nice.org/stefanie-costi-rules.md)
 - [View the application directory](https://github.com/considerable/play-nice/tree/main/app)
 - [Review the changelog](https://github.com/considerable/play-nice/blob/main/CHANGELOG.md)
