@@ -10,7 +10,6 @@ from fastapi.templating import Jinja2Templates
 app = FastAPI(title="Play Nice")
 templates = Jinja2Templates(directory=Path(__file__).parent / "templates")
 
-
 @app.middleware("http")
 async def add_secure_transport_headers(request: Request, call_next):
     response = await call_next(request)
