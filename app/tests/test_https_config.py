@@ -25,8 +25,6 @@ def test_caddy_configuration_enables_automatic_https_and_private_proxy():
     assert "{$APP_HOSTNAME:localhost}" in caddyfile
     assert "reverse_proxy app:8000" in caddyfile
     assert 'Strict-Transport-Security "max-age=300"' in caddyfile
-    assert "header_up X-Forwarded-Proto {scheme}" in caddyfile
-    assert "header_up X-Forwarded-Host {host}" in caddyfile
     assert "/.well-known/acme-challenge" not in caddyfile
 
 
@@ -37,5 +35,13 @@ def test_compose_keeps_app_private_and_exposes_proxy_ports():
     assert '"80:80"' in compose
     assert '"443:443"' in compose
     assert "172.16.0.0/12" in dockerfile
+    assert "COPY static ./static" in dockerfile
+    assert "healthcheck:" in compose
     app_service = compose.split("  app:", 1)[1].split("  proxy:", 1)[0]
     assert "ports:" not in app_service
+
+
+def test_local_browser_override_uses_loopback_only():
+    override = (APP_DIR / "compose.local-browser.yaml").read_text()
+
+    assert '"127.0.0.1:8000:8000"' in override

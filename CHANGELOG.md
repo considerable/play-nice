@@ -7,6 +7,7 @@ All notable changes to Play Nice—including the public rules registry, Pages si
 ### Organizer app
 
 - Rebuilt the organizer prototype as a polished responsive commitment desk, with prominent deadline urgency, source evidence, editable follow-up drafts, accessible landmarks and focus states, and local copy controls. Preserved fictional alert behavior for pending, received, and distant approvals and rebuilt the visual experience with FastAPI, Jinja, and dependency-free CSS/JavaScript.
+- Fixed the Docker/Caddy runtime path: the app image now includes templates and static assets, installs runtime dependencies without triggering package discovery, exposes a container health check, waits for app health before Caddy starts, and supports a loopback-only local browser override. Verified the image builds, app and edge remain healthy/running, HTTP redirects to HTTPS, HTTPS serves the page, and CSS/JavaScript assets return 200 with correct content types.
 - Added the first FastAPI organizer prototype, showing a fictional pending approval, its delivery cutoff and supporting event, and a follow-up draft.
 - Added a Docker/Caddy HTTPS deployment path for customer-controlled hostnames, with automatic certificate issuance and renewal, HTTP-to-HTTPS redirection, security headers, and a private non-root app container.
 - Fixed container source-file permissions and verified the app runs as UID 10001. All 8 app tests passed; the local Docker smoke test returned HTTP 308 and HTTPS 200. No production hostname, certificate, DNS, or deployment was changed.

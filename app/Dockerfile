@@ -5,11 +5,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /srv/play-nice
 
-COPY pyproject.toml ./
+RUN pip install --no-cache-dir fastapi jinja2 uvicorn
+
 COPY main.py ./
 COPY templates ./templates
-
-RUN pip install --no-cache-dir .
+COPY static ./static
 
 RUN useradd --create-home --uid 10001 playnice \
     && chmod -R go+rX /srv/play-nice
