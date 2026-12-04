@@ -10,6 +10,16 @@ from fastapi.templating import Jinja2Templates
 app = FastAPI(title="Play Nice")
 templates = Jinja2Templates(directory=Path(__file__).parent / "templates")
 
+
+@app.middleware("http")
+async def add_secure_transport_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+    return response
+
 FICTIONAL_TIMELINE = [
     {
         "id": "evt-001",
