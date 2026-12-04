@@ -11,7 +11,8 @@ COPY templates ./templates
 
 RUN pip install --no-cache-dir .
 
-RUN useradd --create-home --uid 10001 playnice
+RUN useradd --create-home --uid 10001 playnice \
+    && chmod -R go+rX /srv/play-nice
 USER 10001
 
 EXPOSE 8000
