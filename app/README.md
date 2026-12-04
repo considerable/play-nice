@@ -1,45 +1,39 @@
-# Play Nice organizer deployment
+# Play Nice app
 
-The production browser-facing edge uses Caddy. Caddy terminates TLS, automatically
-obtains and renews Let’s Encrypt certificates for a public customer hostname,
-redirects HTTP to HTTPS, and proxies requests to the private FastAPI container.
+This directory contains the browser app and its deployment configuration. The prototype currently runs as a private container behind Caddy; Copilot may replace or simplify that implementation while carrying out the rebuild brief. Keep this README aligned with the implementation that is actually committed.
 
-## Prerequisites
+## Run locally with Docker
 
-- A customer-controlled DNS A or AAAA record for the app hostname.
-- TCP ports 80 and 443 reachable from the public internet.
-- A VM with a persistent Docker volume for Caddy certificate state.
-- A writable Caddy data volume and a Docker host that can resolve `app`.
-
-Do not use `play-nice.org` as the app hostname; it is the public rules registry.
-
-## Local development
-
-The app can run directly over HTTP without Caddy:
+From the repository root:
 
 ```sh
-app/.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+APP_HOSTNAME=localhost docker compose -f app/compose.yaml up --build -d
 ```
 
-## Docker deployment
+Open [https://localhost](https://localhost). Caddy uses a local certificate authority for `localhost`; macOS browsers may warn until that local root certificate is deliberately trusted on this Mac. Local development must not request a public certificate.
 
-Copy the example environment file, set the customer hostname, and start the stack:
+Check the local endpoints:
 
 ```sh
-cp app/.env.example app/.env
-docker compose --env-file app/.env -f app/compose.yaml up -d
+curl -I http://localhost/
+curl -kI https://localhost/
 ```
 
-For a public hostname, Caddy requires DNS and public ports 80 and 443 before it
-can issue a certificate. The stack does not issue or install a certificate during
-development or tests. Caddy stores certificate and ACME state in named Docker
-volumes. Do not add private keys or credentials to Git.
+HTTP should redirect to HTTPS and the HTTPS request should return the app response. The `-k` flag is only for checking the local certificate; do not use it for production endpoints.
 
-The app container has no published host port. Caddy is the only service listening
-externally. Uvicorn trusts Docker's private 172.16.0.0/12 proxy range. If the
-deployment proxy network differs, set it deliberately in `app/Dockerfile` before
-deploying.
+Stop the local stack with:
 
-The 300-second HSTS duration is short and can be increased only after the
-documented hostname and HTTPS deployment have been verified. HSTS is not enabled
-in local HTTP responses.
+```sh
+docker compose -f app/compose.yaml down
+```
+
+## Customer deployment boundary
+
+- Use a customer-controlled hostname, not `play-nice.org`, which belongs to the public rules registry and Pages site.
+- A publicly trusted certificate needs a real hostname under the customer's control and successful public validation. DNS, public ports, certificate issuance, and deployment are customer/owner operations; this repository change does not perform them.
+- Keep certificate and ACME state in restricted persistent deployment storage, outside Git. Keep the app listener private behind the HTTPS edge and trust forwarded headers only from the configured proxy.
+- Do not increase HSTS duration or declare production HTTPS verified until the actual hostname and HTTPS path have been checked.
+
+## Rules data boundary
+
+The canonical rules and remedies remain in the source-specific Markdown files under `docs/`. Embed JSON in those Markdown files where explicit machine-readable fields help, and keep any app index, cache, or compiled representation traceable to its Markdown file and Git commit. Derived forms are not a second source of truth.
