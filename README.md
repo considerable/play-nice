@@ -71,7 +71,7 @@ Each alert records the rule ID and release version. A check runs after new event
 
 ## Planned implementation
 
-- **Organizer.** FastAPI, Jinja2, and HTMX in a container on an AWS VM. One process owns writes to DuckDB on an encrypted persistent volume. Private S3 stores original PDFs, PowerPoint files, and EML messages. The app authenticates users and checks access to records and attachments on the server.
+- **Organizer.** A browser app in a customer-controlled cloud account. Its agents may choose or replace the interface and implementation stack to achieve a polished, accessible experience with the fewest maintainable moving parts. Canonical patterns and remedies remain in human- and agent-readable Markdown under `docs/`, with embedded JSON permitted when it improves structured use. The app may validate, cache, or compile those sources but must not make a private database or proprietary format a competing source of truth. Customer records and attachments stay in the customer deployment and require server-side authentication and authorization.
 - **Registry.** GitHub hosts the public, canonical Markdown registry. Validation checks stable IDs, required fields, source links, fixtures, and schema compatibility. The `considerable` account is the sole publisher; no database or editor UI is authoritative.
 - **Website.** GitHub Pages may render this repository at `play-nice.org`. Pages is a presentation and distribution layer, not a second content store.
 - **Machine-readable releases.** A build may compile versioned JSON from a specific Git commit. Consumers must record the source commit and validate the schema before activation. A compiled artifact must be reproducible from the canonical Markdown and must never supersede it.
