@@ -34,6 +34,9 @@ Preserve and improve this essential scenario using fictional example events:
 - Read root and app guidance, inspect the implementation and checks, and state your design direction and acceptance criteria in the PR description before implementation.
 - Work in `app/`, plus the required repository-root `CHANGELOG.md` entry. Use fictional data. Do not access customer records, change live infrastructure or DNS, deploy, or request a production certificate.
 - Implement the product behavior and visual redesign as one coherent experience. Update or replace tests to cover alert logic, evidence and draft rendering, and important accessibility/responsive expectations where practical.
-- Run relevant checks for the chosen stack, a production build/container check when applicable, and a local smoke test. Inspect rendered results at desktop and mobile widths. Include screenshots in the PR when available.
+- Run relevant tests and a production build for the chosen stack. A Compose config parse alone does not verify the Docker image or app.
+- Build and start the full local Compose stack. Confirm the app and edge services stay running without restart loops; request the page through the edge and verify HTTP-to-HTTPS redirect, HTTPS page response, and successful responses/content types for every linked local CSS and JavaScript asset. Inspect container logs for startup, import, missing-file, and proxy errors.
+- Perform desktop and narrow/mobile browser inspection against the running Compose app, not only against a development server. Include screenshots in the PR when available.
+- These container runtime checks are required before marking this task complete or the PR ready. If Docker is unavailable, leave the PR draft/unverified and report the exact blocker; do not substitute a config parse or direct development-server preview.
 - Make no more than five focused repair rounds after initial implementation. Report stack choice, design rationale, checks, screenshots, and any limitations or production prerequisites.
 - Open or update a pull request for owner review. Do not approve, merge, or deploy it.

@@ -27,6 +27,20 @@ Stop the local stack with:
 docker compose -f app/compose.yaml down
 ```
 
+For browser-layout inspection only, the loopback override exposes the app
+container directly at `http://127.0.0.1:8000` while Caddy continues to verify
+the local HTTP/HTTPS edge:
+
+```sh
+APP_HOSTNAME=localhost docker compose \
+  -f app/compose.yaml \
+  -f app/compose.local-browser.yaml \
+  up --build -d
+```
+
+The override is not for production. The base Compose deployment keeps the app
+listener unpublished and routes browser traffic through Caddy.
+
 ## Customer deployment boundary
 
 - Use a customer-controlled hostname, not `play-nice.org`, which belongs to the public rules registry and Pages site.
