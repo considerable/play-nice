@@ -20,5 +20,7 @@
 
 ## Development
 - Inspect existing dependencies and commands before adding tooling. Keep changes scoped to this directory and coordinate any contract changes with the registry.
+- Keep reusable, approved application task prompts in `app/tasks/*.md` so the owner can review, invoke, and revise them over time. When a task names one of these briefs, treat it as the task-specific acceptance criteria alongside this file; do not replace or broaden its scope without the owner's direction.
+- Use a project-local Python virtual environment for Python development. Reuse an existing environment when present; otherwise create `app/.venv` when Python tooling is needed. Run Python and pip through that environment (for example, `app/.venv/bin/python` and `app/.venv/bin/python -m pip`), never install packages into system Python, and keep the environment and generated files out of commits.
 - Use fictional records in fixtures. Verify the normal user flow and relevant failure paths with the repository's checks. Never commit work files, secrets, or local database files.
 - First milestone: import a fictional timeline, detect an approval nearing its delivery cutoff, and show the supporting event and a follow-up draft.

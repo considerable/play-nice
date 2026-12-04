@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Play Nice</title>
+  </head>
+  <body>
+    <main>
+      <h1>Play Nice</h1>
+      <p>Fictional timeline reviewed at {{ as_of.strftime("%B %-d, %Y at %-I:%M %p") }}.</p>
+
+      <section aria-labelledby="alerts-heading">
+        <h2 id="alerts-heading">Delivery alerts</h2>
+        {% if alerts %}
+          {% for alert in alerts %}
+            <article>
+              <h3>{{ alert.subject }}</h3>
+              <p>
+                Approval is pending and the cutoff is
+                {{ alert.cutoff.strftime("%A, %B %-d at %-I:%M %p") }}
+                (about {{ alert.hours_until_cutoff }} hours away).
+              </p>
+            </article>
+          {% endfor %}
+        {% else %}
+          <p>No approvals are nearing a delivery cutoff.</p>
+        {% endif %}
+      </section>
+
+      {% if alerts %}
+        <section aria-labelledby="evidence-heading">
+          <h2 id="evidence-heading">Supporting event</h2>
+          <article>
+            <h3>{{ supporting_event.subject }}</h3>
+            <p><strong>Recorded:</strong> {{ supporting_event.timestamp.strftime("%A, %B %-d at %-I:%M %p") }}</p>
+            <p><strong>From:</strong> {{ supporting_event.actor }}</p>
+            <p>{{ supporting_event.summary }}</p>
+            <p><strong>Status:</strong> {{ supporting_event.status }}</p>
+          </article>
+        </section>
+
+        <section aria-labelledby="draft-heading">
+          <h2 id="draft-heading">Follow-up draft</h2>
+          <label for="follow-up">Suggested response</label>
+          <textarea id="follow-up" rows="5" readonly>{{ draft }}</textarea>
+          <p>This draft is for your review before sending.</p>
+        </section>
+      {% endif %}
+    </main>
+  </body>
+</html>
