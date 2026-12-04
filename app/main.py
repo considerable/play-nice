@@ -4,11 +4,13 @@ from typing import Iterable
 
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
 
 app = FastAPI(title="Play Nice")
 templates = Jinja2Templates(directory=Path(__file__).parent / "templates")
+app.mount("/static", StaticFiles(directory=Path(__file__).parent / "static"), name="static")
 
 @app.middleware("http")
 async def add_secure_transport_headers(request: Request, call_next):
@@ -38,6 +40,26 @@ FICTIONAL_TIMELINE = [
         "summary": "A reminder noted that approval is required before the release cutoff.",
         "actor": "Avery Chen",
         "cutoff": datetime(2026, 12, 4, 17, 0),
+        "status": "pending",
+    },
+    {
+        "id": "evt-003",
+        "timestamp": datetime(2026, 11, 28, 10, 45),
+        "kind": "approval_request",
+        "subject": "Vendor access approval received",
+        "summary": "Morgan Lee approved vendor access before the Wednesday cutoff.",
+        "actor": "Morgan Lee",
+        "cutoff": datetime(2026, 12, 2, 12, 0),
+        "status": "received",
+    },
+    {
+        "id": "evt-004",
+        "timestamp": datetime(2026, 12, 3, 11, 20),
+        "kind": "approval_request",
+        "subject": "Budget review requested",
+        "summary": "Request sent for budget review, with a cutoff later in the month.",
+        "actor": "Avery Chen",
+        "cutoff": datetime(2026, 12, 18, 17, 0),
         "status": "pending",
     },
 ]
@@ -81,7 +103,14 @@ def build_follow_up(alert: dict) -> str:
 async def index(request: Request) -> HTMLResponse:
     as_of = datetime(2026, 12, 3, 9, 0)
     alerts = detect_pending_approvals(FICTIONAL_TIMELINE, as_of)
-    supporting_event = FICTIONAL_TIMELINE[0]
+    supporting_event = next(
+        (
+            event
+            for event in FICTIONAL_TIMELINE
+            if event["id"] == alerts[0]["id"]
+        ),
+        None,
+    ) if alerts else None
     draft = build_follow_up(alerts[0]) if alerts else None
     return templates.TemplateResponse(
         request,
@@ -91,5 +120,6 @@ async def index(request: Request) -> HTMLResponse:
             "supporting_event": supporting_event,
             "draft": draft,
             "as_of": as_of,
+            "FICTIONAL_TIMELINE": FICTIONAL_TIMELINE,
         },
     )

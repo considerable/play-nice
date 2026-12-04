@@ -3,50 +3,143 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Play Nice</title>
+    <meta name="theme-color" content="#f4f1ea">
+    <title>Play Nice — Commitment desk</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/app.js" defer></script>
   </head>
   <body>
-    <main>
-      <h1>Play Nice</h1>
-      <p>Fictional timeline reviewed at {{ as_of.strftime("%B %-d, %Y at %-I:%M %p") }}.</p>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="topbar">
+      <div class="brand" aria-label="Play Nice home">
+        <span class="brand-mark" aria-hidden="true">pn</span>
+        <span>Play Nice</span>
+      </div>
+      <div class="review-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Reviewing <time datetime="{{ as_of.isoformat() }}">{{ as_of.strftime("%b %-d") }}</time></span>
+      </div>
+    </header>
 
-      <section aria-labelledby="alerts-heading">
-        <h2 id="alerts-heading">Delivery alerts</h2>
-        {% if alerts %}
-          {% for alert in alerts %}
-            <article>
-              <h3>{{ alert.subject }}</h3>
-              <p>
-                Approval is pending and the cutoff is
-                {{ alert.cutoff.strftime("%A, %B %-d at %-I:%M %p") }}
-                (about {{ alert.hours_until_cutoff }} hours away).
-              </p>
+    <main id="main-content" class="shell">
+      <aside class="overview" aria-labelledby="overview-heading">
+        <p class="eyebrow">Commitment desk</p>
+        <h1 id="overview-heading">Stay ahead of what is pending.</h1>
+        <p class="intro">A calm view of decisions that may affect delivery.</p>
+
+        <div class="summary-grid" aria-label="Timeline summary">
+          <div class="summary-card summary-card--warm">
+            <span class="summary-value">{{ alerts|length }}</span>
+            <span class="summary-label">Needs attention</span>
+          </div>
+          <div class="summary-card">
+            <span class="summary-value">{% if alerts %}{{ alerts[0].hours_until_cutoff|round(0)|int }}h{% else %}—{% endif %}</span>
+            <span class="summary-label">Until cutoff</span>
+          </div>
+        </div>
+
+        <section class="timeline" aria-labelledby="timeline-heading">
+          <div class="section-heading">
+            <h2 id="timeline-heading">Timeline</h2>
+            <span>Fictional workspace</span>
+          </div>
+          {% for event in FICTIONAL_TIMELINE %}
+            <article class="timeline-item {% if not loop.first %}timeline-item--muted{% endif %}">
+              <span class="timeline-marker" aria-hidden="true"></span>
+              <div>
+                <time datetime="{{ event.timestamp.isoformat() }}">{{ event.timestamp.strftime("%b %-d · %-I:%M %p") }}</time>
+                <h3>{{ event.subject }}</h3>
+                <p>{{ event.summary }}</p>
+              </div>
             </article>
           {% endfor %}
+        </section>
+      </aside>
+
+      <section class="workbench" aria-labelledby="attention-heading">
+        <div class="workbench-heading">
+          <div>
+            <p class="eyebrow">Today · {{ as_of.strftime("%A") }}</p>
+            <h2 id="attention-heading">Needs attention</h2>
+          </div>
+          <span class="fictional-badge">Fictional data</span>
+        </div>
+
+        {% if alerts %}
+          {% for alert in alerts %}
+            <article class="deadline-card" aria-labelledby="deadline-heading">
+              <div class="deadline-card__label">
+                <span class="signal" aria-hidden="true"></span>
+                <span>Decision approaching</span>
+              </div>
+              <div class="deadline-card__body">
+                <div>
+                  <h3 id="deadline-heading">{{ alert.subject }}</h3>
+                  <p>Approval is still pending.</p>
+                </div>
+                <div class="deadline-count">
+                  <strong>{{ alert.hours_until_cutoff|round(0)|int }}</strong>
+                  <span>hours left</span>
+                </div>
+              </div>
+              <div class="cutoff-row">
+                <span>Delivery cutoff</span>
+                <time datetime="{{ alert.cutoff.isoformat() }}">{{ alert.cutoff.strftime("%A, %B %-d · %-I:%M %p") }}</time>
+              </div>
+            </article>
+
+            <div class="detail-grid">
+              <section class="evidence-card" aria-labelledby="evidence-heading">
+                <div class="card-heading">
+                  <p class="eyebrow">Source evidence</p>
+                  <h3 id="evidence-heading">Why this is flagged</h3>
+                </div>
+                {% if supporting_event %}
+                  <div class="source-line">
+                    <div class="avatar" aria-hidden="true">{{ supporting_event.actor[0] }}</div>
+                    <div>
+                      <strong>{{ supporting_event.actor }}</strong>
+                      <span>{{ supporting_event.timestamp.strftime("%b %-d, %-I:%M %p") }}</span>
+                    </div>
+                  </div>
+                  <p class="evidence-summary">{{ supporting_event.summary }}</p>
+                  <dl class="fact-list">
+                    <div>
+                      <dt>Event</dt>
+                      <dd>{{ supporting_event.subject }}</dd>
+                    </div>
+                    <div>
+                      <dt>Status</dt>
+                      <dd><span class="status-pill">Pending</span></dd>
+                    </div>
+                  </dl>
+                {% endif %}
+              </section>
+
+              <section class="draft-card" aria-labelledby="draft-heading">
+                <div class="card-heading card-heading--draft">
+                  <div>
+                    <p class="eyebrow">Suggested response</p>
+                    <h3 id="draft-heading">Follow-up draft</h3>
+                  </div>
+                  <span class="draft-badge">Review only</span>
+                </div>
+                <label for="follow-up">Draft for Morgan Lee</label>
+                <textarea id="follow-up" rows="9">{{ draft }}</textarea>
+                <div class="draft-actions">
+                  <p><span aria-hidden="true">●</span> Nothing is sent automatically.</p>
+                  <button type="button" id="copy-draft" data-copy-target="follow-up">Copy draft</button>
+                </div>
+              </section>
+            </div>
+          {% endfor %}
         {% else %}
-          <p>No approvals are nearing a delivery cutoff.</p>
+          <div class="empty-state">
+            <h3>No deadline alerts</h3>
+            <p>No pending approval is nearing its delivery cutoff.</p>
+          </div>
         {% endif %}
       </section>
-
-      {% if alerts %}
-        <section aria-labelledby="evidence-heading">
-          <h2 id="evidence-heading">Supporting event</h2>
-          <article>
-            <h3>{{ supporting_event.subject }}</h3>
-            <p><strong>Recorded:</strong> {{ supporting_event.timestamp.strftime("%A, %B %-d at %-I:%M %p") }}</p>
-            <p><strong>From:</strong> {{ supporting_event.actor }}</p>
-            <p>{{ supporting_event.summary }}</p>
-            <p><strong>Status:</strong> {{ supporting_event.status }}</p>
-          </article>
-        </section>
-
-        <section aria-labelledby="draft-heading">
-          <h2 id="draft-heading">Follow-up draft</h2>
-          <label for="follow-up">Suggested response</label>
-          <textarea id="follow-up" rows="5" readonly>{{ draft }}</textarea>
-          <p>This draft is for your review before sending.</p>
-        </section>
-      {% endif %}
     </main>
   </body>
 </html>
