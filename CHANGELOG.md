@@ -11,6 +11,7 @@ All notable changes to Play Nice—including the public rules registry, Pages si
 - Added a Docker/Caddy HTTPS deployment path for customer-controlled hostnames, with automatic certificate issuance and renewal, HTTP-to-HTTPS redirection, security headers, and a private non-root app container.
 - Fixed container source-file permissions and verified the app runs as UID 10001. All 8 app tests passed; the local Docker smoke test returned HTTP 308 and HTTPS 200. No production hostname, certificate, DNS, or deployment was changed.
 - Replaced framework-specific app instructions and completed milestone prompts with framework-neutral guidance and a clean-start rebuild brief. Copilot owns visual and technology choices while canonical, human- and agent-readable rules remain in Markdown, with embedded JSON allowed for structured fields.
+- Made Compose container startup, rendered-page asset checks, logs, and desktop/mobile inspection mandatory Copilot acceptance checks; config parsing or development-server previews alone cannot complete a containerized app task.
 
 ## 2026-12-02
 
